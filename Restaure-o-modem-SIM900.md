@@ -1,6 +1,3 @@
-Restaure o seu modem
---------------------
-
 Você tem um modem SIM900, passou algum comando estranho e agora ele não está mais funcionando.
 
 **Existem três opções principais:**
