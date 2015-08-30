@@ -7,7 +7,7 @@ Em paralelo a isto, temos um problema muito mais sério no Brasil, onde a nossa 
 
 Por isto, está Wiki tenta levantar os pontos dominantes para o desenvolvimento de um bom firmware e um bom software, com a esperança de ajudar todos aqueles que conseguirem escapar do analfabetismo funcional e queiram se aventurar neste admirável mundo novo.
 
-# Caia na real com Arduino
+## Caia na real com Arduino
 
 Eu tenho visto muitas pessoas falando muito bem do Arduino e outras falando muito mal do Arduino.
 
@@ -18,7 +18,7 @@ Tudo na vida tem um lado bom e um lado ruim.
 Aprenda a transforma o lado ruim em força e siga em frente.
 ```
 
-O lado ruim do Arduino:
+###O lado ruim do Arduino
 
 1. É lento, só tem 16MHz;
 2. Tem pouca memória;
