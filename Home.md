@@ -14,7 +14,8 @@ Eu tenho visto muitas pessoas falando muito bem do Arduino e outras falando muit
 No meu ponto de vista, entenda o seguinte:
 
 ```
-Tudo na vida tem um lado bom e um lado ruim. Aprenda a transforma o lado ruim em força e siga em frente.
+Tudo na vida tem um lado bom e um lado ruim.
+Aprenda a transforma o lado ruim em força e siga em frente.
 ```
 
 O lado ruim do Arduino:
