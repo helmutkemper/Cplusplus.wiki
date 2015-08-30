@@ -1,8 +1,3 @@
-
-
-# Classe C++ SendToDevice
-
-
 ## Sobre a classe
 
 Originalmente esta classe foi criada para processar todas as etapas de configuração de um modem baseado em comandos AT e formatar os dados para envio.
