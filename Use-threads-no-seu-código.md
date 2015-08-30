@@ -1,5 +1,6 @@
-Uma thread simples é uma forma de permitir à plataforma rodar várias coisas ao "mesmo tempo" sem necessitar travar o código enquanto espera algo. Ela é muito melhor do que usar delay().
-No caso do Arduino, a forma mais simples de se fazer uma thread é usando o comando millis(), onde ele retorna o tempo em milissegundos desde que o arduino foi ligado.
+Uma thread simples é uma forma de permitir à plataforma rodar várias coisas ao "mesmo tempo", sem necessitar travar o código enquanto espera algo. Ela é muito melhor do que usar **delay()**.
+
+No caso do Arduino, a forma mais simples de se fazer uma thread é usando o comando **millis()**, onde ele retorna o tempo em milissegundos desde que o Arduino foi ligado.
 
 ```
 // Defina uma constante de tempo em milissegundos para a thread esperar a próxima interação
