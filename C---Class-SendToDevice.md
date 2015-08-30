@@ -44,16 +44,18 @@ Esta classe tem a finalidade de facilitar a sua vida.
 
 **Exemplo simples**
 
-    // Você necessita enviar um comando ao modem para pegar a hora do RTC, então, em algum lugar do código
-    // tem a constante global abaixo
+    // Você necessita enviar um comando ao modem para pegar a hora do RTC, então, em
+    // algum lugar do código tem a constante global abaixo
     const char MODEM_SEND_COMMAND_GET_RTC[] = { "AT+CCLK?\r\n\0" };
 
-    // Segundo o manual do modem, a resposta do modem será: "+CCLK: \"09/10/15,19:33:42+00\"\r\n"
-    // Para capturar a data e a hora, você deve montar a seguinte constante em algum lugar do código:
+    // Segundo o manual do modem, a resposta do modem será: 
+    // "+CCLK: \"09/10/15,19:33:42+00\"\r\n"
+    // Para capturar a data e a hora, você deve montar a seguinte constante em algum 
+    // lugar do código:
     const char MODEM_RECEIVE_RTC[] = { "+CCLK: \"{time},{time}{snum}\0" };
 
-    // A classe vai comparar, sem capturar, os dados recebidos até encontrar os modificadores de
-    // captura abaixo.
+    // A classe vai comparar, sem capturar, os dados recebidos até encontrar os 
+    // modificadores de captura abaixo.
     // {time} - Captura data/hora no formato: [0-9]{1,}[:/][0-9]{1,}[:/][0-9]{1,}
     // {snum} - Captura número, formato: [0-9+-]{1,}
     // Em seguida, você deve criar um ponteiro para o início da constante
@@ -61,8 +63,10 @@ Esta classe tem a finalidade de facilitar a sua vida.
     
     // Configurando a classe
     // 1° elemento, quantidade máxima de passos necessário para comprir a tarefa + 1;
-    // 2° elemento, quantidade máxima de espaços na memória para arquivar dados enviados/recebidos;
-    // 3° elemento, quantidade máxima de funções a serem executadas antes do envio dos dados;
+    // 2° elemento, quantidade máxima de espaços na memória para arquivar dados
+    // enviados/recebidos;
+    // 3° elemento, quantidade máxima de funções a serem executadas antes do envio
+    // dos dados;
     SendToDevice<const char, char, unsigned char, unsigned char> *sd = 
     new SendToDevice<const char, char, unsigned char, unsigned char>( 10, 5, 5 );
     
@@ -70,20 +74,21 @@ Esta classe tem a finalidade de facilitar a sua vida.
     // 1° elemento, ponteiro de função tipo void ( *p ) ( template )
     sd->setSendFunction( &sendFunction );
     
-    // O dado a ser enviado não necessita de uma função de envio, mas, necessita de um buffer para ser arquivado
-    // enquanto o mesmo não é enviado.
+    // O dado a ser enviado não necessita de uma função de envio, mas, necessita de
+    // um buffer para ser arquivado enquanto o mesmo não é enviado.
     sd->setSendToDataPointer( &bufferAddress, unsigned int buffer size - 1 );
     sd->setOnBufferFullFunction( &onBufferFullFunction );
     
-    // Para todos os comandos a serem enviados e recebidos, você repetirá os passos abaixo.
+    // Para todos os comandos a serem enviados, você repetirá os passos abaixo.
+    // Uma repetição para cada comando enviado.
+
     // Limpe a memória da classe
     sd->clear();
     
     // O retorno do modem será +CCLK: "09/10/15,19:33:42+00"\r\n
-    // Ou seja, data, fora e fuso horário.
+    // Ou seja: data YY/MM/DD, hora HH:MM:SS e fuso horário {+|-}NN.
     // Nossa constante tem: {time}, {time} e {snum}
-    //                      addr 0, addr 1 e addr 2
-    // na ordem que aparecem
+    // Na ordem em que aparecem na constante, addr 0, addr 1 e addr 2
     sd->addPointer( 0, &array_char_data[ 0 ] );
     sd->addPointer( 1, &array_char_hora[ 0 ] );
     sd->addPointer( 2, &array_char_fuso_horario[ 0 ] );
@@ -92,10 +97,10 @@ Esta classe tem a finalidade de facilitar a sua vida.
     // Aponta para o comando a ser enviado.
     sd->addTransmitData( 0, &MODEM_SEND_COMMAND_GET_RTC[ 0 ] );
     
-    // O modem vai devolver "OK\r\n", mas, este passo não é relevante, então vamos ignorar ele, apontando 0 para
-    // o endereço da função a ser recebida.
-    // O dado recebido deve ser usado para esperar por respostas tipo OK\r\n, que devem ser esperadas antes do
-    // próximo envio de dados, mas, não são tratados.
+    // O modem vai devolver "OK\r\n", mas, este passo não é relevante, então vamos 
+    // ignorar ele, apontando 0 para o endereço da função a ser recebida.
+    // O dado recebido deve ser usado para esperar por respostas tipo OK\r\n, que
+    // devem ser esperadas antes do próximo envio de dados, mas, não são tratados.
     sd->addReceiveData( 0, 0 );
 
     // O último endereço da pilha deve receber zero para indicar o fim do envio.
@@ -106,16 +111,21 @@ Esta classe tem a finalidade de facilitar a sua vida.
     // Dispare o envio
     sd->run();
     
-    // Todo uC necessita de um loop infinito para não trevar. Nesse loop, coloque a função abaixo
+    // Todo uC necessita de um loop infinito para não trevar. Nesse loop, coloque a 
+    // função abaixo
     sd->infinityLoop();
     
-    // O próximo passo é criar uma função para receber os dados da porta serial, e dentro dela
-    // colocar o código:
+    // O próximo passo é criar uma função para receber os dados da porta serial, e 
+    // dentro dela colocar o código:
     
-    char dado_serial = Serial.read(); // De a cordo com a sua plataforma.
-    if ( sd->testPointer ( &pModemReceiveRtc, &MODEM_RECEIVE_RTC[ 0 ], dado_serial ) == ( char ) 1 )
+    void on_serial_event ()
     {
-      // A resposta do modem foi capturada
+      char dado_serial = Serial.read(); // De a cordo com a sua plataforma.
+      if ( sd->testPointer ( &pModemReceiveRtc, &MODEM_RECEIVE_RTC[ 0 ], dado_serial )
+       == ( char ) 1 )
+      {
+        // A resposta do modem foi capturada
+      }
     }
 
 ## Licença de uso
