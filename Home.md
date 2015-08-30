@@ -1,4 +1,4 @@
-Classes C++ Wiki
+Classes CPlusPlus Wiki
 ----------------
 
 No século XXI, o Arduino se tornou a grande revolução do acesso a hardware, permitindo que qualquer pessoa pudesse montar pequenos projetos domésticos ou até mesmo grandes projetos de hardware com baixo custo, além da documentação acessível à todos. Porém, toda revolução tem dois lados, e do mesmo modo que o Arduino permitiu um grande acesso a hardware e gerou um monte de documentação em linguagem acessível, ele ajudou todo tipo de pessoa a liberar informação sem qualidade tornando a informação superficial e barata, fazendo com que alguns não entendam o tempo e o trabalho necessário para se adquirir conhecimento de qualidade.
