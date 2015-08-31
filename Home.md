@@ -18,7 +18,7 @@ Tudo na vida tem um lado bom e um lado ruim.
 Aprenda a transforma o lado ruim em força e siga em frente.
 ```
 
-###O lado ruim do Arduino
+### O lado ruim do Arduino
 
 1. É lento, só tem 16MHz;
 2. Tem pouca memória;
@@ -26,7 +26,7 @@ Aprenda a transforma o lado ruim em força e siga em frente.
 
 Antes de continuar, entenda o fato de não existir um hardware Arduino, o que existe de verdade é um projeto baseado no uC AVR da Atmel, seguindo os padrões do projeto de nome Arduino. Você deve ter a capacidade de saber a diferença e poder separar as duas coisas.
 
-As três fraquezas citadas acima são suas melhores amigas para se tornar um programador melhor. Aprenda a fazer um código leve, eficiente e com baixo consumo de memória para rodar em um Arduino barato e você poderá rodar em qualquer plataforma existente no mercado com folga.
+As três fraquezas citadas acima são suas melhores amigas para se tornar um programador melhor. Aprenda a fazer um código leve, eficiente e com baixo consumo de memória para rodar em um Arduino barato, e você poderá rodar em qualquer plataforma existente no mercado com folga.
 
 Por isto, saia da sua zona de conforto e vá procurar a dificuldade. Ela é sua amiga e te ajuda a transformar fraqueza em força.
 
@@ -37,11 +37,13 @@ A linguagem escolhida é a melhor para o projeto ou para você? Por exemplo, Pyt
 
 ## Dicas de programação.
 
-Quando se trabalha com com C++ para hardware deve-se tomar cuidado no uso excessivo de ponteiros para a inicialização de classes, por isto, a maioria das classes são estáticas. Isto poupa memória e tempo de execução. Mas, quando criar os ponteiros, lembre-se de os destruir ao final do uso.
+### Ponteiros
+
+Quando se trabalha com com C++ para hardware deve-se tomar cuidado no uso excessivo de ponteiros para a inicialização de classes, por isto, a maioria das classes são estáticas. Isto poupa memória e tempo de execução. Porém, se criar os ponteiros, lembre-se de os destruir ao final do uso.
 
 Uma outra coisa muito importante é o fato de você necessitar criar funções externas a classe sempre que uma função específica do hardware for usada.
 
-Na prática, o código fica dividido em camadas, como na orientação a objeto, porém, a sua classe genérica nunca conterá acesso direto ao hardware ou configurações específicas do mesmo. Quando isto for necessário, você deve criar um ponteiro de função e fazer a sua classe genérica chamar uma função externa com esta finalidade ou usar o modificador "virtual", permitindo a nova classe sobrepor os métodos de acesso a hardware.
+Na prática, o código fica dividido em camadas, como na orientação a objeto, porém, a sua classe genérica nunca conterá acesso direto ao hardware ou configurações específicas do mesmo. Quando isto for necessário, você deve criar um ponteiro de função e fazer a sua classe genérica chamar uma função externa com esta finalidade, ou usar o modificador "virtual", permitindo a nova classe sobrepor os métodos criados para acesso a hardware.
 
 Por isto é comum em minhas classes haver o uso de ponteiros para funções como no exemplo abaixo.
 ```
@@ -58,3 +60,21 @@ Caso você não esteja familiarizado com este tipo de construção da linguagem,
 Ao contrário do que diz a lenda sobre ponteiros, eles não são complicados de serem usados e ajudam a poupar tempo de processamento e memória do hardware. Fazendo com que sua compreensão seja de vital importância para qualquer programador de hardware, por isto, pare e pratique o uso de ponteiros até realmente entender o que está fazendo e deixe as lendas de lado.
 
 Lembre-se, você está trabalhando com exatas e não há espaço para lendas ou achismos, ou você sabe, ou você deve estudar mais.
+
+Dica de link: http://www.cplusplus.com/doc/tutorial/other_data_types/
+
+### Templates
+
+Como C++ é uma linguagem fortemente tipada, ela gera um problema estranho na hora de se criar métodos. Para entender melhor, imagine um método feito para receber um dado tipo **char**. Como o método foi feito para receber uma variável tipo **char**, ele não pode receber uma variável do tipo **byte** ou **unsigned char**, que na prática, dariam quase a mesma coisa. Com isto, resta-nos apenas duas opções, escrever um método para cada tipo de variável, o que é trabalhoso e potencialmente arriscado, ou usar **template** antes de compilar a aplicação, o que é mais fácil e seguro, embora eu ache a estética do código meio estranha. Por isto, aprender a trabalhar e criar templates de C++ é de vital importância.
+
+Dica de livro: http://www.amazon.com/Templates-Complete-Guide-David-Vandevoorde/dp/0201734842/ref=sr_1_1?ie=UTF8&qid=1441033434&sr=8-1&keywords=c%2B%2B+templates&pebp=1441033435103&perid=1G2M3FM8XYB9H25A5ZTH
+
+### Classes estáticas vs. dinâmicas
+
+É muito comum em programação, se usar classes com alocação de ponteiros dinâmicos, porém, algumas plataformas de hardware têm espaço de memória reduzido e isto obriga o desenvolvedor de hardwae a saber diferenciar uma da outra e saber em qual caso cada uma se aplica melhor.
+
+A grande dica é, caso a classe vá ser de grande importância para o funcionamento projeto e ela nunca vá ser destruída enquanto o hardware estiver ligado, ela deve ser uma classe estática para poupar memória e ganhar tempo de processamento. Caso a classe vá ser usada em certas situações, e quando não for mais necessária, destruída, a classe deve ser dinâmica. Por isto, este repositório pode apresentar as duas versões de classe.
+
+A grande dica da classe estática é estender ela antes do uso, assim você pode usar a mesma classe várias vezes no mesmo projeto.
+
+Dica de link: http://www.cplusplus.com/doc/tutorial/inheritance/
