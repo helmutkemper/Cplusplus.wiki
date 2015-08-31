@@ -123,6 +123,18 @@ Esta classe tem a finalidade de facilitar a sua vida.
       }
     }
 
+### Classe estática vs. dinâmica
+
+No repositório, eu tomei o cuidado de acrescentar as duas versões de classe e você deve escolher qual é a melhor para as necessidades do seu projeto, na prática, se a classe nunca for ser destruída da memória, use a estática, caso contrário, use a dinâmica.
+
+Se necessitar usar mais de uma classe ao mesmo tempo, estenda a classe base e use a nova classe
+
+```
+class SendoToModem :public StaticSendToDevice {};
+```
+
+Dica de link: http://www.cplusplus.com/doc/tutorial/inheritance/
+
 ## Licença de uso
 
 
