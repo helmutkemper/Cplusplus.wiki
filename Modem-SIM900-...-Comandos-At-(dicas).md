@@ -47,6 +47,15 @@ ERROR\r\n
 
 ### Procedimentos
 
+**Indicador de novo SMS automático**
+
+```
+Rx <- +CMTI: \"SM\",°n
+```
+O modem acusa o recebimento de um novo SMS de forma automática enviando a string acima, onde **°n** representa o endereço de memória do novo SMS.
+Nesse ponto, a grande dica é lembrar o fato do espaço de memória ser finito e se você não apagar os SMS recebidos, você vai deixar de receber até limpar a memória.
+
+
 **Envio de SMS**
 
 ```
@@ -57,13 +66,17 @@ Rx <- ">(espaço)"
 Tx -> "MENSAGEM DE TEXTO" + char(0x1A) **não terminar em \r\n**
 Rx <- "OK\r\n"
 ```
+
 Para o envio de SMS não tem muito o que fazer, basta esperar a resposta do modem antes de enviar o próximo comando e lembrar de terminar o texto com o byte bye, o char(0x1A)
 
 
-**Indicador de novo SMS automático**
+**Ler SMS por ID**
 
 ```
-Rx <- +CMTI: \"SM\",°n
+Tx -> "AT+CMGF=1\r\n"
+Rx <- "OK\r\n"
+Tx -> "AT+CMGR=n°\r\n"
+Rx <- "OK\r\n"
 ```
-O modem acusa o recebimento de um novo SMS de forma automática enviando a string acima, onde **°n** representa o endereço de memória do novo SMS.
-Nesse ponto, a grande dica é lembrar o fato do espaço de memória ser finito e se você não apagar os SMS recebidos, você vai deixar de receber até limpar a memória.
+
+Em seguida, o modem ira processar a requisição e devolver a string contento do SMS.
