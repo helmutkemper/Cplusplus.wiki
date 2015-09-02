@@ -7,47 +7,45 @@ Link: http://www.espruino.com/datasheets/SIM900_AT.pdf
 
 Antes de começar a usar o modem, entenda algumas respostas enviadas pelo modem ao uC. Elas são importantes para um bom entendimento.
 
+**Power-on:** Assim que o modem liga, independente da sua configuração de velocidade, o modem envia a sequência em hexadecimal a uma velocidade de 115200bps indicando que ligou. Nesse ponto, vale salientar que a minha experiência prática é diferente do que diz o manual. Na dúvida, faça o teste.
 
 ```
 Manual: 0x0049494949FFFFFFFF
 Meu código: 0x49494949FEFEFEFE
 ```
-Assim que o modem liga, independente da sua configuração de velocidade, o modem envia a sequência em hexadecimal a uma velocidade de 115200bps indicando que ligou. Nesse ponto, vale salientar que a minha experiência prática é diferente do que diz o manual. Na dúvida, faça o teste.
 
+**Call Reay:** Por algum motivo, o firmware dos modens que eu tenho, só retorna a string **Call Ready** quando o modem está configurado para 115200bps, velocidade máxima do modem, e indica quando o mesmo está pronto para o uso após um power up.
 
 ```
 Call Ready\r\n
 ```
-Por algum motivo, o firmware dos modens que eu tenho, só retorna a string **Call Ready** quando o modem está configurado para 115200bps, velocidade máxima do modem, e indica quando o mesmo está pronto para o uso após um power up.
 
+**OK:** É o retorno padrão para a maioria dos comandos e você tem a obrigação de esperar receber o ok antes de enviar o próximo comando.
 
 ```
 OK\r\n
 ```
-É o retorno padrão para a maioria dos comandos e você tem a obrigação de esperar receber o ok antes de enviar o próximo comando.
 
+**Error:** São as indicações padrão de erro após algum comando. A primeira opção é padrão para quando o modem não entende o formato de um comando enviado.
 
-´´´
+```
 ERROR\r\n
 +CME ERROR\r\n
-´´´
-São as indicações padrão de erro após algum comando. A primeira opção é padrão para quando o modem não entende o formato de um comando enviado.
+```
 
+**Pronto para envio:** Indica que o modem está pronto para receber o texto de um SMS ou os dados na conexão a internet.
 
 ```
 >(espaço)
 ```
-Indica que o modem está pronto para receber o texto de um SMS ou os dados na conexão a internet.
 
+**Normal Power Down:** Quando o modem está configurado para 115200, no caso dos meus modens, ele retorna a string sempre que o modem desliga. Perceba que ao contrário do que o manual fala, a string é precedida de **\r\n**
 
 ```
 \r\nNORMAL POWER DOWN\r\n
 ```
-Quando o modem está configurado para 115200, no caso dos meus modens, ele retorna a string sempre que o modem desliga. Perceba que ao contrário do que o manual fala, a string é precedida de **\r\n**
-
 
 ### Procedimentos
-
 
 **Envio de SMS**
 
