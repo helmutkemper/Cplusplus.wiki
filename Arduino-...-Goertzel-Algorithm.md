@@ -1,6 +1,6 @@
 # Goertzel Algorithm
 
-Download: https://github.com/helmutkemper/GoertzelAlgorithm
+Wiki: https://github.com/helmutkemper/Cplusplus/wiki/Arduino-...-Goertzel-Algorithm
 
 Em um determinado projeto, sempre que havia falha mecânica no acoplamento dos cabos, apareceria a interferência dos 60Hz da rede,
 e surgiu a ideia de criar um alarme sempre que houvesse problemas com o cabo. Para isto, nós necessitávamos saber se era possível
@@ -14,4 +14,6 @@ frequência desejada e ele devolve a intensidade da mesma.
 
 ![Máxima x Frequência](https://github.com/helmutkemper/GoertzelAlgorithm/blob/master/grafico_de_saida.png "Máxima x Frequência")
 
-**Nota:** não tente fazer DTMF com o Arduino, o ADC tem taxas de amostragens muito lentas para as frequências acima de 60Hz.
+**Nota:** não tente detectar DTMF com o Arduino, o ADC tem taxas de amostragens muito lentas para as frequências acima de 60Hz.
+
+**Nota:** só havia um gerador de funções para o teste, ou seja, só havia uma única frequência presente no teste.
